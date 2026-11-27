@@ -1,7 +1,7 @@
 # week12:從 LLM API 到 Agent
 
 **資工四｜111210529｜陳宏傑**  
-[AI 對話](https://share.gemini.google/1qkYNHYXPdKb)  
+[AI 對話(包含寫書)](https://share.gemini.google/1qkYNHYXPdKb)  
 [實作示範網站(部署到 Cloudflare Pages)](https://llm-to-agent-111210529.pages.dev/)
 
 這個互動式專案逐步展示三種能力：
