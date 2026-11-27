@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="透過互動範例，理解 LLM API、對話記憶與 Agent 工具呼叫。"
+    />
+    <title>From LLM to Agent — AI 實驗室</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="AI Lab 首頁">
+          <span class="brand-mark">✳</span>
+          <span class="brand-copy">
+            <span>FIELDNOTES<span class="brand-divider"> / </span>AI LAB</span>
+            <span class="student-info">資工四 111210529 陳宏傑</span>
+          </span>
+        </a>
+        <div class="topbar-right">
+          <span class="course-tag">WEEK 12 <span>·</span> BUILDING AGENTS</span>
+          <span class="status-pill"><span class="status-dot"></span><span id="api-status">檢查 API 設定中</span></span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> 從呼叫模型，到交付任務</div>
+          <h1>LLM API <span class="title-arrow">→</span> Agent</h1>
+          <p>Agent 不是另一種模型，而是讓模型能讀取脈絡、選擇工具、觀察結果，再繼續行動的系統。</p>
+        </section>
+
+        <nav class="mode-tabs" aria-label="選擇 AI 執行模式">
+          <button class="mode-tab is-active" data-mode="direct" type="button">
+            <span class="tab-number">01</span><span><strong>LLM API</strong><small>一次提問，一次回答</small></span>
+          </button>
+          <button class="mode-tab" data-mode="chat" type="button">
+            <span class="tab-number">02</span><span><strong>Chat + Memory</strong><small>把對話歷史傳回模型</small></span>
+          </button>
+          <button class="mode-tab" data-mode="agent" type="button">
+            <span class="tab-number">03</span><span><strong>Agent + Tools</strong><small>模型決定何時使用工具</small></span>
+          </button>
+        </nav>
+
+        <div class="workspace">
+          <section class="chat-card" aria-label="對話實驗區">
+            <div class="chat-heading">
+              <div>
+                <span class="section-kicker">INTERACTIVE PLAYGROUND</span>
+                <h2 id="mode-title">直接呼叫 LLM</h2>
+              </div>
+              <button id="clear-button" class="clear-button" type="button">清除對話 <span>↗</span></button>
+            </div>
+            <div class="mode-explainer" id="mode-explainer"></div>
+            <div id="messages" class="messages" aria-live="polite">
+              <div class="welcome-card">
+                <span class="welcome-icon">✳</span>
+                <p>從一個問題開始，觀察系統如何逐步變得更有能力。</p>
+                <div class="suggestions">
+                  <button type="button" class="suggestion" data-prompt="請用一句話解釋什麼是大型語言模型。">解釋什麼是 LLM</button>
+                  <button type="button" class="suggestion" data-prompt="你還記得我剛剛問過什麼嗎？">測試對話記憶</button>
+                  <button type="button" class="suggestion" data-prompt="幫我計算 (128 * 3 + 64) / 4，並告訴我現在的 UTC 時間。">測試 Agent 工具</button>
+                </div>
+              </div>
+            </div>
+            <div id="error-message" class="error-message" role="alert" hidden></div>
+            <form id="chat-form" class="composer">
+              <label class="sr-only" for="message-input">輸入你的問題</label>
+              <textarea id="message-input" rows="1" maxlength="4000" placeholder="輸入你的問題⋯" required></textarea>
+              <button id="send-button" class="send-button" type="submit" aria-label="送出訊息">↑</button>
+            </form>
+            <div class="composer-foot"><span>Enter 送出 <span class="foot-divider">·</span> Shift + Enter 換行</span><span>最多 4,000 字</span></div>
+          </section>
+
+          <aside class="inspector">
+            <section class="inspector-card concept-card">
+              <span class="section-kicker">THE BIG IDEA</span>
+              <h3 id="concept-title">一次請求</h3>
+              <p id="concept-copy"></p>
+              <div class="flow-diagram" id="flow-diagram"></div>
+            </section>
+
+            <section class="inspector-card trace-card">
+              <div class="trace-heading">
+                <div><span class="section-kicker">AGENT ACTIVITY</span><h3>執行軌跡</h3></div>
+                <span id="trace-count" class="trace-count">0 STEPS</span>
+              </div>
+              <div id="trace-content" class="trace-content">
+                <div class="trace-empty"><span>⌁</span><p>切換到 Agent 模式並提出問題，這裡會顯示工具呼叫與執行流程。</p></div>
+              </div>
+            </section>
+
+            <section class="inspector-card api-key-card">
+              <span id="api-key-kicker" class="section-kicker">LOCAL SETUP</span>
+              <h3 id="api-key-heading">API 金鑰設定</h3>
+              <p id="api-key-description">在此輸入金鑰，設定時只送到本機伺服器。提問時伺服器會用金鑰連線至 LLM API；金鑰不會寫入檔案，重啟後需重新輸入。</p>
+              <form id="api-key-form">
+                <label class="sr-only" for="api-key-input">API 金鑰</label>
+                <input id="api-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="貼上 API 金鑰" maxlength="2048" required />
+                <button id="api-key-submit" type="submit">儲存到本機</button>
+              </form>
+              <div id="api-key-feedback" class="key-feedback" role="status" hidden></div>
+            </section>
+
+            <div class="privacy-note"><span>◈</span><p id="privacy-note-copy"><strong>金鑰只暫存於本機伺服器記憶體</strong><br />設定時送到本機；提問時伺服器會用它連線至你設定的 LLM API，不會寫入檔案。</p></div>
+          </aside>
+        </div>
+      </main>
+      <footer><span>LEARN BY BUILDING</span><span>一個 Agent = 模型 + 工具 + 控制迴圈</span></footer>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
