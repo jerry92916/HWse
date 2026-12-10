@@ -3,7 +3,7 @@
 
 繁體中文寶可夢卡牌圖鑑與收藏管理網站，可瀏覽卡牌、追蹤市場價格及估算收藏價值。
 
-**[網站(部署到 Cloudflare Pages)](<https://cardex-api.cardex-tcg.workers.dev>)**
+**[網站(部署到 Cloudflare Pages)](https://cardex-api.cardex-tcg.workers.dev/#%E7%B8%BD%E8%A6%BD)**
 
 ## 功能
 
@@ -72,7 +72,7 @@ npx wrangler secret put TCG_API_KEY --config apps/worker/wrangler.toml
 | `npm test` | 執行測試 |
 | `npm run typecheck:worker` | 檢查 Worker 型別 |
 | `npm run deploy` | 部署網站與 Worker |  
-OpenAPI 規格位於 [`apps/worker/openapi.yaml`](./apps/worker/openapi.yaml)。
+
 
 
 
