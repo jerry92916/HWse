@@ -1,8 +1,9 @@
-# week11FINAL
+# week11FINAL-cardex  
+# 資工四 | 111210529 | 陳宏傑
 
 繁體中文寶可夢卡牌圖鑑與收藏管理網站，可瀏覽卡牌、追蹤市場價格及估算收藏價值。
 
-**線上網站：** <https://cardex-api.cardex-tcg.workers.dev>
+**網站(部屬到cloudflare)：** <https://cardex-api.cardex-tcg.workers.dev>
 
 ## 功能
 
@@ -72,4 +73,4 @@ npx wrangler secret put TCG_API_KEY --config apps/worker/wrangler.toml
 | `npm run typecheck:worker` | 檢查 Worker 型別 |
 | `npm run deploy` | 部署網站與 Worker |
 
-OpenAPI 規格位於 [`apps/worker/openapi.yaml`](./apps/worker/openapi.yaml)。
+
