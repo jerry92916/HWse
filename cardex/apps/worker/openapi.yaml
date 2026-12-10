@@ -1,0 +1,192 @@
+openapi: 3.1.0
+info:
+  title: Cardex 寶可夢卡牌價格 API
+  version: 1.0.0
+  description: >-
+    API 可使用 TCGdex／Cardmarket 資料，或設定 TCG Price Lookup key 提供日版
+    寶可夢卡牌與 TCGplayer 行情；並提供完整圖鑑、價格歷史與降價提醒。
+servers:
+  - url: /
+paths:
+  /api/health:
+    get:
+      summary: 檢查 API 狀態
+      responses:
+        "200":
+          description: API 可正常使用。
+  /api/sets:
+    get:
+      summary: 列出卡牌系列
+      responses:
+        "200":
+          description: 系列名稱、繁體中文名稱與卡牌數量。
+        "429":
+          description: 上游 API 請求頻率或每日額度已達上限。
+        "502":
+          description: 上游 API 暫時無法提供資料。
+  /api/catalog:
+    get:
+      summary: 載入有圖片資料的卡牌圖鑑
+      description: 回傳目前同步至 D1 且有圖片網址的卡牌目錄，供網站一次載入後在本機搜尋與篩選。
+      responses:
+        "200":
+          description: 有圖片資料的卡牌清單與卡牌數量。
+  /api/cards:
+    get:
+      summary: 搜尋卡牌圖鑑
+      parameters:
+        - name: q
+          in: query
+          description: 搜尋卡牌名稱、系列、稀有度或卡牌編號。
+          schema:
+            type: string
+        - name: set
+          in: query
+          description: 以系列編號或系列名稱篩選。
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 80
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 1000000
+            default: 0
+        - name: sort
+          in: query
+          description: price_desc 僅依本機已快取且有價格的卡牌排序，不會掃描上游完整圖鑑。
+          schema:
+            type: string
+            enum: [name, price_desc]
+            default: name
+      responses:
+        "200":
+          description: 通過資料驗證的分頁卡牌清單；price_desc 模式的 total 為本機已快取有價卡數。
+        "400":
+          description: 查詢參數無效。
+        "429":
+          description: 上游 API 請求頻率或每日額度已達上限。
+        "502":
+          description: 上游 API 暫時無法提供資料。
+  /api/cards/{cardId}:
+    get:
+      summary: 取得卡牌資料與詳細資訊
+      description: TCGdex 卡牌可快取繁體中文名稱、招式與特性；TCG Price Lookup 資料使用來源名稱與圖片。
+      parameters:
+        - name: cardId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: details
+          in: query
+          description: 設為 0 時略過詳細資料下載。
+          schema:
+            type: string
+            enum: ["0", "1"]
+      responses:
+        "200":
+          description: 卡牌資料、最新已知價格與詳細資訊。
+        "404":
+          description: 找不到卡牌。
+  /api/cards/{cardId}/history:
+    get:
+      summary: 取得歷史市場價格（保留來源幣別）
+      parameters:
+        - name: cardId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: days
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 365
+            default: 30
+      responses:
+        "200":
+          description: 通過資料驗證的歷史價格紀錄。
+  /api/exchange-rates:
+    get:
+      summary: 取得最近同步的 EUR 基準匯率
+      responses:
+        "200":
+          description: 含來源與更新時間的支援幣別匯率。
+        "503":
+          description: 尚無可用匯率資料。
+  /api/valuation:
+    post:
+      summary: 估算收藏清單的市場總值
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items]
+              properties:
+                currency:
+                  type: string
+                  enum: [EUR, USD, JPY, TWD]
+                  default: EUR
+                items:
+                  type: array
+                  minItems: 1
+                  maxItems: 100
+                  items:
+                    type: object
+                    required: [cardId, quantity]
+                    properties:
+                      cardId:
+                        type: string
+                        minLength: 1
+                      quantity:
+                        type: integer
+                        minimum: 1
+                        maximum: 999
+      responses:
+        "200":
+          description: 收藏總值、估值幣別與已定價張數。
+        "400":
+          description: 收藏清單或幣別無效。
+        "404":
+          description: 清單中有不存在的卡牌。
+        "503":
+          description: 目標幣別缺少匯率資料。
+  /api/alerts:
+    post:
+      summary: 建立市場價格提醒
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, cardId, targetPrice, currency]
+              properties:
+                email:
+                  type: string
+                  format: email
+                cardId:
+                  type: string
+                  maxLength: 64
+                targetPrice:
+                  type: number
+                  exclusiveMinimum: 0
+                currency:
+                  type: string
+                  enum: [EUR]
+      responses:
+        "201":
+          description: 價格提醒已建立。
+        "400":
+          description: 價格提醒資料無效。

@@ -1,0 +1,29 @@
+name = "cardex-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+workers_dev = true
+
+[vars]
+TCGDEX_LANGUAGE = "ja"
+TCGDEX_TRANSLATION_LANGUAGE = "zh-tw"
+TCGDEX_SET_IDS = "all"
+TCGDEX_SET_BATCH_SIZE = "8"
+TCGDEX_PRICE_SYNC_LIMIT = "25"
+TCG_LOOKUP_GAME = "pokemon-jp"
+EXCHANGE_RATE_API_URL = "https://open.er-api.com/v6/latest/EUR"
+ALLOWED_ORIGIN = "http://localhost:5173,http://127.0.0.1:5173"
+
+[triggers]
+crons = ["* * * * *", "0 2 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cardex-prices"
+database_id = "8475dfb9-8458-4feb-a2a5-3bdc32506b79"
+migrations_dir = "migrations"
+
+[assets]
+directory = "../../dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]

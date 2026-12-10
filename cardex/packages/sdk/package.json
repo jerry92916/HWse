@@ -1,0 +1,24 @@
+{
+  "name": "@cardex/sdk",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Cardex 寶可夢卡牌價格 API 的 TypeScript SDK 與命令列工具。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "cardex": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@cardex/shared": "1.0.0"
+  }
+}

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cardex-sdk"
+version = "1.0.0"
+description = "Typed Python client and CLI for the Cardex card market API"
+requires-python = ">=3.10"
+
+[project.scripts]
+cardex = "cardex_sdk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
