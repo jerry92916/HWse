@@ -71,6 +71,8 @@ npx wrangler secret put TCG_API_KEY --config apps/worker/wrangler.toml
 | `npm run build` | 建置網站與套件 |
 | `npm test` | 執行測試 |
 | `npm run typecheck:worker` | 檢查 Worker 型別 |
-| `npm run deploy` | 部署網站與 Worker |
+| `npm run deploy` | 部署網站與 Worker |  
+OpenAPI 規格位於 [`apps/worker/openapi.yaml`](./apps/worker/openapi.yaml)。
+
 
 
