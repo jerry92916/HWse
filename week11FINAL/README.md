@@ -3,7 +3,7 @@
 
 繁體中文寶可夢卡牌圖鑑與收藏管理網站，可瀏覽卡牌、追蹤市場價格及估算收藏價值。
 
-**網站(部屬到cloudflare)：** <https://cardex-api.cardex-tcg.workers.dev>
+**[網站(部署到 Cloudflare Pages)](<https://cardex-api.cardex-tcg.workers.dev>)**
 
 ## 功能
 
