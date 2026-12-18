@@ -5,7 +5,7 @@
 1          |   curl  |   是 |   | | [week1](https://github.com/jerry92916/HWse/tree/main/hw1)
 2          |  校務系統  |   是 |   | | [week2](https://github.com/jerry92916/HWse/tree/main/hw2)
 3          |   有價值專案  |   是 |   | | [week3](https://github.com/jerry92916/HWse/tree/main/hw3)
-4          |  git flow | 是 |      | | [week4](https://github.com/SE-EXAMPLE/git-exmple/blob/main/README1.md)  
+4          |  git flow | 是 |      | | [week4](https://github.com/jerry92916/HWse/blob/main/week4readme.md)
 5          |  (放假) | (放假) |  |   | 
 6          |  docker | 是 | | |[week6](https://github.com/jerry92916/HWse/tree/main/week6)
 7          |  網站測試 | 是 |  | |  [week7](https://github.com/jerry92916/HWse/tree/main/week7)
